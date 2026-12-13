@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plekto – Handbuch</title>
+<meta name="description" content="Das Plekto-Handbuch: alle Funktionen und Einstellungen Schritt für Schritt, mit Bildern zum Antippen und kleinen Demos.">
+<meta name="theme-color" content="#f2f2f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="site.css">
+<style>
+  .hb { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; padding-top: 36px; }
+  @media (max-width: 900px) { .hb { grid-template-columns: 1fr; gap: 0; } }
+  /* Inhaltsverzeichnis */
+  .toc { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 100px); overflow: auto; padding-bottom: 20px; }
+  .toc .find { position: relative; margin-bottom: 14px; }
+  .toc input { width: 100%; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 0 14px 0 36px; font: 500 14px var(--font); }
+  .toc .find::before { content: "⌕"; position: absolute; left: 13px; top: 8px; color: var(--faint); font-size: 17px; }
+  .toc .hits { font-size: 12px; color: var(--faint); margin: -6px 0 10px 14px; min-height: 16px; }
+  .toc a { display: block; text-decoration: none; color: var(--muted); font-size: 14px; padding: 5px 12px; border-radius: 8px; }
+  .toc a:hover { color: var(--text); background: var(--fill); }
+  .toc a.on { color: var(--text); font-weight: 600; background: var(--surface); border: 1px solid var(--line); padding: 4px 11px; }
+  .toc a.sub { font-size: 13px; padding-left: 24px; }
+  .toc a.dim { opacity: .35; }
+  @media (max-width: 900px) {
+    .toc { position: static; max-height: none; margin-bottom: 10px; }
+    .toc nav { display: none; } .toc.open nav { display: block; }
+    .toc .tg { display: flex !important; }
+  }
+  .toc .tg { display: none; width: 100%; justify-content: space-between; align-items: center; height: 42px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: 600 14px var(--font); padding: 0 14px; margin-bottom: 10px; }
+
+  /* Inhalt */
+  .doc { min-width: 0; padding-bottom: 60px; }
+  .doc > header { padding: 8px 0 10px; }
+  .doc > header p { max-width: 680px; }
+  .chapter { padding-top: 56px; }
+  .chapter > h2 { display: flex; align-items: baseline; gap: 14px; }
+  .chapter > h2 .no { font: 600 14px var(--mono); color: var(--faint); letter-spacing: 0; }
+  .chapter > p.intro { color: var(--muted); font-size: 17px; max-width: 720px; margin: 12px 0 0; }
+  .topic { margin-top: 26px; padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); scroll-margin-top: 80px; }
+  .topic h3 { display: flex; align-items: center; gap: 10px; }
+  .topic p { margin: 10px 0 0; }
+  .topic ul, .topic ol { margin: 10px 0 0; padding-left: 22px; }
+  .topic li { margin: 5px 0; }
+  .topic .where { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .topic .tip { margin-top: 14px; padding: 10px 14px; border-radius: 8px; background: var(--fill); font-size: 14px; }
+  .topic .tip b { font-weight: 700; }
+  .topic.hide { display: none; }
+  mark { background: color-mix(in srgb, #ffd54a 55%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+  table.opts { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+  table.opts td { padding: 9px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+  table.opts td:first-child { font-weight: 600; width: 34%; }
+  table.opts tr:first-child td { border-top: 0; }
+
+  /* Bild mit Markierungen zum Antippen */
+  .hs { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 26px; margin: 18px 0 0; align-items: start; }
+  .hs.wide { grid-template-columns: 1fr; }
+  @media (max-width: 640px) { .hs { grid-template-columns: 1fr; } .hs .pic { max-width: 320px; margin: 0 auto; } }
+  .hs .pic { position: relative; }
+  .hs .pic img { width: 100%; border-radius: 26px; border: 6px solid #111; box-shadow: var(--shadow); }
+  .hs.wide .pic img { border-radius: 12px; border: 1px solid var(--line); }
+  .hs .m { position: absolute; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; background: #111; color: #fff; font: 700 12px var(--mono); display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.35); transition: transform .15s ease; }
+  .hs .m:hover { transform: translate(-50%, -50%) scale(1.15); }
+  .hs .m.on { background: #e5484d; animation: pulse 1.2s ease infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(229,72,77,.55); } 100% { box-shadow: 0 0 0 14px rgba(229,72,77,0); } }
+  .hs ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; counter-reset: n; }
+  .hs li { counter-increment: n; display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+  .hs li::before { content: counter(n); width: 22px; height: 22px; border-radius: 50%; background: var(--fill); font: 700 11px/22px var(--mono); text-align: center; }
+  .hs li:hover { background: var(--fill); }
+  .hs li.on { border-color: var(--line); background: var(--bg); }
+  .hs li.on::before { background: #e5484d; color: #fff; }
+  .hs li::before { grid-row: span 2; }
+  .hs li b, .hs li span { grid-column: 2; }
+  .hs li b { display: block; }
+  .hs li span { color: var(--muted); font-size: 14px; }
+  .hs .hint { font-size: 12px; color: var(--faint); margin: 0 0 8px; }
+
+  /* Demos */
+  .demo { margin-top: 16px; border: 1px dashed var(--line); border-radius: 12px; padding: 16px; background: var(--bg); }
+  .demo .lbl { font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-bottom: 10px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .seg { display: inline-flex; background: var(--fill); border-radius: 999px; padding: 3px; gap: 2px; }
+  .seg button { border: 0; background: none; color: var(--muted); font: 600 13px var(--font); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+  .seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .mini { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; max-width: 420px; }
+  .mini .head { display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .mini .strum { font: 500 12px var(--mono); color: var(--muted); letter-spacing: .08em; border-left: 1px solid var(--line); padding-left: 10px; }
+  .mini .rows .c { font: 700 22px var(--mono); padding: 4px 14px; border-bottom: 1px solid var(--line); }
+  .mini .rows .c:last-child { border-bottom: 0; }
+  .mini .inline { display: flex; gap: 20px; padding: 10px 14px; font: 700 22px var(--mono); flex-wrap: wrap; }
+  .sim-list { margin-top: 10px; display: grid; gap: 6px; }
+  .sim-list .s { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; }
+  .sim-list .s small { color: var(--muted); }
+  .sim-list .none { color: var(--faint); font-size: 14px; padding: 6px 2px; }
+  .kw { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .kw button { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; font: 500 13px var(--font); padding: 5px 11px; cursor: pointer; }
+  .kw button.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .sim-input { width: 100%; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 0 12px; font: 500 15px var(--font); }
+  .pager { position: relative; height: 210px; overflow: hidden; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; max-width: 420px; user-select: none; }
+  .pager .inner { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  .pager .sec { border-bottom: 8px solid var(--bg); }
+  .pager .sh { position: relative; padding: 8px 14px; font: 600 12px var(--mono); letter-spacing: .1em; color: var(--c); display: flex; gap: 8px; align-items: center; border-bottom: 1px solid var(--line); }
+  .pager .c { font: 700 20px var(--mono); padding: 3px 14px; border-bottom: 1px solid var(--line); }
+  .pager .mark { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed var(--text); pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+  .pager .mark span { position: absolute; left: 10px; top: -10px; background: var(--text); color: var(--bg); font: 700 10px var(--mono); padding: 1px 6px; border-radius: 4px; }
+  .pager .mark.on { opacity: 1; transition: none; }
+  .flashing { animation: fl 1.1s ease; }
+  @keyframes fl { 15%, 45% { box-shadow: inset 0 0 0 3px var(--c); } 30% { box-shadow: inset 0 0 0 1px var(--c); } }
+  .uke-demo .grips { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+  .uke-demo .g { text-align: center; font: 600 12px var(--mono); }
+  .uke-demo svg { display: block; margin-top: 4px; }
+  .back-top { position: fixed; right: 18px; bottom: 18px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-size: 18px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .back-top.show { opacity: 1; pointer-events: auto; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/icon.png" alt="">Plekto</a>
+    <nav class="nav">
+      <a class="hide-s" href="index.html">Website</a>
+      <a class="on" href="handbuch.html">Handbuch</a>
+      <a class="btn primary small" href="https://mads000.github.io/guitar-notebook/">App öffnen</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hb">
+  <aside class="toc" id="toc">
+    <button class="tg" id="tocToggle">Inhalt <span>▾</span></button>
+    <div class="find"><input id="q" type="search" placeholder="Im Handbuch suchen …" aria-label="Im Handbuch suchen" autocomplete="off"></div>
+    <div class="hits" id="hits"></div>
+    <nav id="tocNav"></nav>
+  </aside>
+
+  <main class="doc" id="doc">
+    <header>
+      <div class="eyebrow">Handbuch · Stand Version 1.59</div>
+      <h1 style="font-size:clamp(38px,5.5vw,64px);margin-top:14px">Alles, was Plekto kann.</h1>
+      <p class="lead" style="margin-top:16px">Jede Funktion und jede Einstellung, kurz erklärt. Tippe in den Bildern auf die <b>Nummern</b>, probier die kleinen <b>Demos</b> aus oder such oben nach einem Stichwort.</p>
+    </header>
+
+    <!-- 1 -->
+    <section class="chapter" id="start" data-title="Erste Schritte">
+      <h2><span class="no">01</span>Erste Schritte</h2>
+      <p class="intro">Plekto läuft im Browser und lässt sich wie eine App installieren. Es gibt kein Konto: Alles liegt auf deinem Gerät.</p>
+      <article class="topic" id="installieren" data-title="Installieren">
+        <h3>Installieren</h3>
+        <ul>
+          <li><b>iPhone/iPad:</b> Plekto in Safari öffnen → „Teilen“ → „Zum Home-Bildschirm“.</li>
+          <li><b>Android:</b> in Chrome öffnen → Menü ⋮ → „App installieren“.</li>
+          <li><b>Windows/Mac:</b> in Chrome oder Edge öffnen → Installieren-Symbol in der Adressleiste.</li>
+        </ul>
+        <p>Danach öffnet sich Plekto wie eine normale App und funktioniert auch ohne Internet. Updates kommen von selbst; erscheint „Neue Version verfügbar“, tippe auf <b>Aktualisieren</b> – deine Songs bleiben dabei unverändert.</p>
+      </article>
+      <article class="topic" id="sprache" data-title="Sprache, Beispiel-Songs, Einführung">
+        <h3>Sprache, Beispiel-Songs, Einführung</h3>
+        <p>Beim ersten Start wählst du Deutsch oder Englisch. Auf der leeren Startseite kannst du <b>Beispiel-Songs laden</b>, um alles auszuprobieren. Die kurze <b>Einführung</b> lässt sich jederzeit wieder starten.</p>
+        <div class="where">Wo: <span class="path"><span>Einstellungen</span><i>→</i><span>Sprache · Language</span></span> <span class="path"><span>Einstellungen</span><i>→</i><span>Einführung</span></span></div>
+      </article>
+      <article class="topic" id="neuigkeiten" data-title="Neuigkeiten">
+        <h3>Neuigkeiten</h3>
+        <p>Nach einem Update zeigt Plekto einmal, was neu ist. Alle früheren Änderungen findest du unter <span class="path"><span>Einstellungen</span><i>→</i><span>Über Plekto</span><i>→</i><span>Neuigkeiten</span></span>. Von dort kommst du auch hierher ins Handbuch.</p>
+      </article>
+    </section>
+
+    <!-- 2 -->
+    <section class="chapter" id="anlegen" data-title="Songs anlegen">
+      <h2><span class="no">02</span>Songs anlegen</h2>
+      <p class="intro">Tippe in der Songliste auf <b>+</b>. Oben stehen alle Wege zu einem neuen Song als Kacheln.</p>
+      <article class="topic" id="neu-menu" data-title="Das +-Menü">
+        <h3>Das „+“-Menü</h3>
+        <div class="hs" data-hs>
+          <div class="pic"><img src="img/phone-new.jpg" alt="Neu-Menü" loading="lazy">
+            <button class="m" style="left:16.5%;top:80.6%">1</button><button class="m" style="left:38.6%;top:80.6%">2</button>
+            <button class="m" style="left:60.5%;top:80.6%">3</button><button class="m" style="left:82.4%;top:80.6%">4</button>
+            <button class="m" style="left:30%;top:88.4%">5</button></div>
+          <div><p class="hint">Antippen zeigt, was wo ist.</p><ol>
+            <li><b>Leer</b><span>Neuer, leerer Song. Nur der Titel und das Instrument sind nötig.</span></li>
+            <li><b>Aus Text</b><span>Akkordblatt, Apple Notizen, Ultimate Guitar, ChordPro oder OnSong einfügen oder als Datei öffnen. Erkannt wird ohne Internet.</span></li>
+            <li><b>Aus Foto</b><span>Fotos, PDF oder ein YouTube-Tutorial – die KI liest Akkorde, Abschnitte und Tabs aus.</span></li>
+            <li><b>KI-Idee</b><span>Beschreibe, was entstehen soll („Trauriges Picking in Am“) – die KI macht einen Vorschlag.</span></li>
+            <li><b>Neue Setlist / Neuer Ordner</b><span>Zum Sortieren deiner Songs.</span></li>
+          </ol></div>
+        </div>
+      </article>
+      <article class="topic" id="erstellen-fenster" data-title="Das Erstellen-Fenster">
+        <h3>Das Erstellen-Fenster</h3>
+        <p>Es ist in allen drei Arten gleich aufgebaut: oben <b>Instrument, Titel und Künstler</b>, darunter die Quelle, dann die <b>Vorschau</b>. Gespeichert wird erst mit <b>Erstellen</b>.</p>
+        <div class="hs" data-hs>
+          <div class="pic"><img src="img/phone-import.jpg" alt="Neuer Song aus Text" loading="lazy">
+            <button class="m" style="left:50%;top:11.6%">1</button><button class="m" style="left:30%;top:17%">2</button>
+            <button class="m" style="left:50%;top:30%">3</button><button class="m" style="left:50%;top:50%">4</button>
+            <button class="m" style="left:40%;top:77.5%">5</button><button class="m" style="left:20%;top:88%">6</button></div>
+          <div><ol>
+            <li><b>Art wählen</b><span>Text &amp; Datei · Foto &amp; Video · KI-Idee.</span></li>
+            <li><b>Instrument</b><span>Gitarre oder Ukulele – bestimmt Griffbilder und Stimmung.</span></li>
+            <li><b>Titel &amp; Künstler</b><span>Wird aus dem Text übernommen, wenn er dort steht.</span></li>
+            <li><b>Text</b><span>Hier einfügen. Darunter: Einfügen, Dateien, Beispiel, Leeren.</span></li>
+            <li><b>Mit KI ordnen</b><span>Wenn die Erkennung nicht gut ist, ordnet Google Gemini den Text in Abschnitte, Akkorde, Anschlag und Tabs.</span></li>
+            <li><b>Vorschau</b><span>So wird der Song – erst prüfen, dann „Erstellen“.</span></li>
+          </ol></div>
+        </div>
+        <div class="tip"><b>Optionen</b> (unten): „Liedtext übernehmen“ und „Akkorde im Text als [G] über dem Liedtext“.</div>
+      </article>
+      <article class="topic" id="ki" data-title="KI-Funktionen">
+        <h3>KI-Funktionen</h3>
+        <p>Für Foto/Video, KI-Idee und „Mit KI überarbeiten“ nutzt Plekto <b>Google Gemini</b> mit deinem eigenen, kostenlosen Schlüssel. Der Schlüssel bleibt auf deinem Gerät.</p>
+        <div class="where">Wo: <span class="path"><span>Einstellungen</span><i>→</i><span>KI-Funktionen</span></span></div>
+        <p><b>Ohne Schlüssel</b> geht es auch: Im Erstellen-Fenster unter „Ohne Schlüssel: mit ChatGPT, Gemini oder Claude“ den Prompt kopieren, in der anderen KI zusammen mit Foto oder Video einfügen und die Antwort wieder in Plekto einfügen. Für Videos klappt das am besten mit Gemini.</p>
+      </article>
+    </section>
+
+    <!-- 3 -->
+    <section class="chapter" id="bearbeiten" data-title="Song bearbeiten">
+      <h2><span class="no">03</span>Song bearbeiten</h2>
+      <p class="intro">Tippe im Song auf <b>Bearbeiten</b> (Stift). Mit <b>Fertig</b> kommst du zurück zum Spielen. Alles wird sofort gespeichert; der Pfeil oben macht Schritte rückgängig.</p>
+      <article class="topic" id="bearbeiten-ueberblick" data-title="Bearbeiten im Überblick">
+        <h3>Bearbeiten im Überblick</h3>
+        <div class="hs" data-hs>
+          <div class="pic"><img src="img/phone-edit.jpg" alt="Bearbeiten" loading="lazy">
+            <button class="m" style="left:87%;top:3.6%">1</button><button class="m" style="left:60.5%;top:3.6%">2</button>
+            <button class="m" style="left:13.5%;top:13.2%">3</button><button class="m" style="left:15.4%;top:17%">4</button>
+            <button class="m" style="left:14.5%;top:26.8%">5</button><button class="m" style="left:45%;top:31.3%">6</button>
+            <button class="m" style="left:93%;top:38.5%">7</button><button class="m" style="left:91.4%;top:47.9%">8</button>
+            <button class="m" style="left:56%;top:57.6%">9</button><button class="m" style="left:70%;top:57.6%">10</button>
+            <button class="m" style="left:16.7%;top:62.6%">11</button></div>
+          <div><ol>
+            <li><b>Fertig</b><span>Zurück zur Spiel-Ansicht.</span></li>
+            <li><b>Rückgängig</b><span>Nimmt die letzten Änderungen am ganzen Song zurück.</span></li>
+            <li><b>Instrument, Künstler, Capo, Tempo</b><span>Antippen zum Ändern. Mehr unter ··· → Details (Stimmung, Takt, Songtext, Strumming).</span></li>
+            <li><b>Strumming für den Song</b><span>Gilt für alle Akkordfolgen ohne eigenes Strumming.</span></li>
+            <li><b>Version</b><span>Eine zweite Fassung anlegen (z. B. „Akustik“, „Ukulele“). Oben im Song wechselst du zwischen den Versionen.</span></li>
+            <li><b>Schlagworte</b><span>Zum Finden und Filtern, z. B. „Lagerfeuer“.</span></li>
+            <li><b>+ Griff</b><span>Eigene Griffbilder anlegen, wenn ein Akkord fehlt oder anders gegriffen wird.</span></li>
+            <li><b>Abschnitt ···</b><span>Umbenennen, verschieben, duplizieren, einklappen, löschen.</span></li>
+            <li><b>Wiederholung ×n</b><span>Wie oft die ganze Akkordfolge gespielt wird.</span></li>
+            <li><b>+ Akkord</b><span>Aus deinen Akkorden antippen oder eintippen. Gedrückt halten und ziehen sortiert um.</span></li>
+            <li><b>+ Element</b><span>Akkordfolge, Tab, Notiz, Strumming-Muster usw. zum Abschnitt hinzufügen.</span></li>
+          </ol></div>
+        </div>
+      </article>
+      <article class="topic" id="abschnitte" data-title="Abschnitte">
+        <h3>Abschnitte</h3>
+        <p>Ein Song besteht aus Abschnitten wie Intro, Verse, Pre-Chorus, Chorus, Bridge, Solo, Outro. Jede Art hat eine eigene Farbe – nur die Abschnitte sind farbig, alles andere bleibt ruhig.</p>
+        <ul>
+          <li>Neuer Abschnitt: ganz unten „+ Abschnitt“; ein leerer Abschnitt zeigt direkt Knöpfe für Akkorde, Tab oder Notiz.</li>
+          <li>Reihenfolge: im ··· des Abschnitts nach oben/unten oder <span class="path"><span>···</span><i>→</i><span>Abschnitte ordnen</span></span>.</li>
+          <li>Einklappen: beim Spielen auf den <b>Namen</b> des Abschnitts tippen (nicht auf die ganze Leiste).</li>
+        </ul>
+      </article>
+      <article class="topic" id="akkordfolgen" data-title="Akkordfolgen, Wiederholungen, Strumming">
+        <h3>Akkordfolgen, Wiederholungen, Strumming</h3>
+        <p>Eine Akkordfolge hat Akkorde, eine Wiederholung (×n), optional ein Strumming-Muster und pro Akkord eine kurze Notiz oder Dauer (z. B. „4x“).</p>
+        <ul>
+          <li><b>×n</b> steht beim Spielen oben im Abschnittskopf neben dem Strumming. Hat ein Abschnitt mehrere Folgen, steht es neben dem Strumming der jeweiligen Folge.</li>
+          <li><b>Strumming</b> geht pro Folge, pro Abschnitt oder für den ganzen Song. Ist ein Song-Strumming gesetzt, gilt es überall, wo nichts eigenes steht.</li>
+          <li><b>Akkorde aufräumen</b> (<span class="path"><span>···</span><i>→</i><span>Akkorde aufräumen</span></span>) fasst Wiederholungen automatisch zusammen: aus G D Em C G D Em C wird G D Em C ×2.</li>
+        </ul>
+        <div class="demo" id="demoLayout">
+          <div class="lbl"><span>Demo · Akkorde nebeneinander oder untereinander</span>
+            <span class="seg"><button data-v="rows" class="on">Untereinander</button><button data-v="inline">Nebeneinander</button></span></div>
+          <div class="mini"><div class="head"><span class="sec-tag" style="--c:var(--chorus)"><span class="dot" style="--c:var(--chorus)"></span>Chorus</span><span class="strum">D DU UDU</span><span class="x-badge" id="demoRep">×2</span></div>
+            <div class="rows" id="demoChords"><div class="c">C</div><div class="c">G</div><div class="c">D</div><div class="c">Em</div></div></div>
+          <p class="muted" style="font-size:13px;margin:10px 0 0">Gilt für alle Songs: <span class="path"><span>Einstellungen</span><i>→</i><span>Darstellung</span><i>→</i><span>Akkorde</span></span>. Ein einzelner Song kann abweichen: <span class="path"><span>···</span><i>→</i><span>Darstellung &amp; Tonart</span></span>.</p>
+        </div>
+      </article>
+      <article class="topic" id="elemente" data-title="Elemente: Tab, Notiz, Nebeneinander">
+        <h3>Elemente: Tab, Notiz, nebeneinander</h3>
+        <p>In einen Abschnitt kommen Elemente: Akkordfolge, Tab, Notiz/Text, Strumming-Muster. Jedes Element hat ein eigenes ···-Menü:</p>
+        <ul>
+          <li><b>Kopieren / Duplizieren</b> – z. B. denselben Tab in einen anderen Abschnitt.</li>
+          <li><b>Neben das vorige</b> – am PC und im Querformat stehen zwei Elemente nebeneinander (z. B. Akkorde links, Tab rechts). Am Handy hochkant bleiben sie untereinander. Zurück mit „Wieder untereinander“.</li>
+        </ul>
+      </article>
+      <article class="topic" id="menue-bearbeiten" data-title="Das ···-Menü beim Bearbeiten">
+        <h3>Das ···-Menü beim Bearbeiten</h3>
+        <table class="opts">
+          <tr><td>Song</td><td>Details (Capo, Stimmung, Tempo, Takt, Songtext anzeigen, Strumming), Schlagworte, Abschnitte ordnen</td></tr>
+          <tr><td>Ergänzen</td><td>Foto, Audio aufnehmen, Aus Text/Foto oder KI-Idee in diesen Song</td></tr>
+          <tr><td>Tonart &amp; Akkorde</td><td>Transponieren, Akkorde aufräumen, Tonart &amp; Musiktheorie, Auf Ukulele/Gitarre umstellen, Mit KI überarbeiten</td></tr>
+          <tr><td>Versionen</td><td>Neue Version, Version umbenennen</td></tr>
+          <tr><td>Löschen</td><td>Der Song kommt nach „Zuletzt gelöscht“ und lässt sich 30 Tage lang zurückholen.</td></tr>
+        </table>
+      </article>
+      <article class="topic" id="ki-ueberarbeiten" data-title="Mit KI überarbeiten">
+        <h3>Mit KI überarbeiten</h3>
+        <p>Beschreibe, was sich ändern soll („Bridge hinzufügen“, „Strumming für jeden Teil vorschlagen“). Die KI macht einen Vorschlag, du siehst ihn vorher und übernimmst ihn erst, wenn er passt. Wiederholungen fasst Plekto danach automatisch als ×n zusammen.</p>
+      </article>
+      <article class="topic" id="medien" data-title="Fotos, Aufnahmen, Versionen">
+        <h3>Fotos, Aufnahmen, Versionen</h3>
+        <p>Hänge ein Foto vom Notizzettel oder eine kurze Aufnahme vom Riff direkt an den Song (<span class="path"><span>···</span><i>→</i><span>Foto</span></span> bzw. <span class="path"><span>Audio aufnehmen</span></span>). Fotos kannst du später auch von der KI auswerten lassen. Versionen sind eigene Fassungen desselben Songs, z. B. mit anderem Capo oder für Ukulele.</p>
+      </article>
+    </section>
+
+    <!-- 4 -->
+    <section class="chapter" id="tabs" data-title="Tabs">
+      <h2><span class="no">04</span>Tabs</h2>
+      <p class="intro">Tabs schreibst du mit einer eigenen Tastatur, gemacht für den Daumen. Am PC geht alles auch mit der Tastatur.</p>
+      <article class="topic" id="tab-editor" data-title="Der Tab-Editor">
+        <h3>Der Tab-Editor</h3>
+        <div class="hs" data-hs>
+          <div class="pic"><img src="img/phone-tabeditor.jpg" alt="Tab-Editor" loading="lazy">
+            <button class="m" style="left:50%;top:22%">1</button><button class="m" style="left:74.5%;top:39.5%">2</button>
+            <button class="m" style="left:50%;top:57.5%">3</button><button class="m" style="left:50%;top:69.5%">4</button>
+            <button class="m" style="left:25%;top:84%">5</button><button class="m" style="left:70%;top:79%">6</button>
+            <button class="m" style="left:72%;top:93.5%">7</button></div>
+          <div><ol>
+            <li><b>Tab</b><span>Antippen setzt den Cursor auf Saite und Position. Takte sind nummeriert.</span></li>
+            <li><b>Abspielen</b><span>Hör dir das Riff an (auch mit „Auto“-Tempo).</span></li>
+            <li><b>Verschiebe-Leiste</b><span>Steht der Cursor auf einer Note, schieben die Pfeile genau diese Note (liegt am Ziel eine, tauschen beide). −1/+1 ändert den Bund. Vorne steht „Note“ oder „Auswahl“.</span></li>
+            <li><b>Techniken</b><span>h Hammer-on, p Pull-off, / \ Slides, b Bend, ~ Vibrato, x Dead Note, P.M., let ring, Ab- und Aufschlag.</span></li>
+            <li><b>Bünde</b><span>0–9 tippen; zweistellig einfach nacheinander (1, 2 = 12).</span></li>
+            <li><b>Auswahl, Kopieren, Einfügen</b><span>Mehrere Noten markieren und gemeinsam verschieben oder kopieren.</span></li>
+            <li><b>+ Takt</b><span>Neuen Takt anhängen; im ··· Takt löschen, Spalte einfügen usw.</span></li>
+          </ol></div>
+        </div>
+        <div class="tip"><b>Am PC:</b> Ziffern tippen, Pfeiltasten bewegen den Cursor, <kbd>Alt</kbd> + Pfeil verschiebt die Note oder Auswahl, <kbd>Strg</kbd>+<kbd>C</kbd>/<kbd>V</kbd> kopiert und fügt ein. Mit dem Finger: Note gedrückt halten und ziehen.</div>
+      </article>
+      <article class="topic" id="tabs-lang" data-title="Lange Tabs">
+        <h3>Lange Tabs</h3>
+        <p>Tabs mit mehr als zwei Takten bekommen beim Spielen die volle Breite. Im Querformat und am PC stehen solche Songs automatisch in einer breiten Spalte statt zwei (einstellbar pro Song, siehe <a href="#spalten">Spalten</a>).</p>
+      </article>
+    </section>
+
+    <!-- 5 -->
+    <section class="chapter" id="spielen" data-title="Spielen">
+      <h2><span class="no">05</span>Spielen</h2>
+      <p class="intro">Die Spiel-Ansicht zeigt nur, was du brauchst. Handy hinlegen, antippen, spielen.</p>
+      <article class="topic" id="ansicht" data-title="Die Spiel-Ansicht">
+        <h3>Die Spiel-Ansicht</h3>
+        <div class="hs" data-hs>
+          <div class="pic"><img src="img/phone-song.jpg" alt="Spiel-Ansicht" loading="lazy">
+            <button class="m" style="left:84.6%;top:3.6%">1</button><button class="m" style="left:61.5%;top:3.6%">2</button>
+            <button class="m" style="left:46.8%;top:11.5%">3</button><button class="m" style="left:32%;top:22.2%">4</button>
+            <button class="m" style="left:92%;top:20.9%">5</button><button class="m" style="left:14.1%;top:29%">6</button>
+            <button class="m" style="left:32%;top:29%">7</button><button class="m" style="left:46.4%;top:29%">8</button>
+            <button class="m" style="left:29.5%;top:71.2%">9</button><button class="m" style="left:50%;top:94.4%">10</button></div>
+          <div><ol>
+            <li><b>Bearbeiten</b><span>Zum Bearbeiten wechseln.</span></li>
+            <li><b>··· Menü</b><span>Metronom, Stimmgerät, Transponieren, Teilen, Darstellung, Songtext, Display anlassen, Musiktheorie, Instrument umstellen.</span></li>
+            <li><b>Infos</b><span>Instrument, Künstler, Capo, Tempo, Schlagworte.</span></li>
+            <li><b>Griffbilder</b><span>Jeder Akkord im Song – antippen für groß, dort wischen zum nächsten Griff.</span></li>
+            <li><b>Fixieren</b><span>Griffe bleiben beim Scrollen oben (am Handy hochkant).</span></li>
+            <li><b>Abschnittsname</b><span>Antippen klappt den Abschnitt ein und aus. Beim Scrollen klebt der Name oben, mit Schatten und Fortschrittsbalken.</span></li>
+            <li><b>Strumming</b><span>D = Abschlag, U = Aufschlag.</span></li>
+            <li><b>×n</b><span>So oft wird die Folge gespielt.</span></li>
+            <li><b>Notiz</b><span>Hinweise zum Abschnitt.</span></li>
+            <li><b>Abschnittsleiste</b><span>Springen zu jedem Abschnitt; ↑ ↓ für vorigen/nächsten.</span></li>
+          </ol></div>
+        </div>
+      </article>
+      <article class="topic" id="blaettern" data-title="Antippen blättert weiter">
+        <h3>Antippen blättert weiter</h3>
+        <p>Tipp irgendwo in einen Abschnitt: Die erste Zeile, die unten abgeschnitten war, rückt nach oben, darüber steht kurz eine gestrichelte <b>„weiter“-Linie</b>. Ist der Abschnitt ganz zu sehen, rückt der nächste nach oben und <b>blinkt kurz in seiner Farbe</b>. Am PC geht das auch mit <kbd>Leertaste</kbd> oder <kbd>Bild ↓</kbd>.</p>
+        <div class="demo">
+          <div class="lbl"><span>Demo · Antippen</span><span>tippe in den Kasten</span></div>
+          <div class="pager" id="pager"><div class="inner" id="pagerInner"></div><div class="mark" id="pagerMark"><span>weiter</span></div></div>
+        </div>
+        <div class="where">Ein/aus: <span class="path"><span>Einstellungen</span><i>→</i><span>Darstellung</span><i>→</i><span>Antippen blättert weiter</span></span></div>
+      </article>
+      <article class="topic" id="werkzeuge" data-title="Metronom, Stimmgerät, Transponieren">
+        <h3>Metronom, Stimmgerät, Transponieren</h3>
+        <ul>
+          <li><b>Metronom</b> startet mit dem Tempo des Songs.</li>
+          <li><b>Stimmgerät</b> für Gitarre und Ukulele, mit der Stimmung des Songs.</li>
+          <li><b>Transponieren</b>: dauerhaft ändern oder nur zum Ansehen. Unter <span class="path"><span>···</span><i>→</i><span>Darstellung &amp; Tonart</span></span> kannst du „nur für die Anzeige“ Tonart, Capo und „Vereinfacht“ (Cmaj7 → C, G/B → G) einstellen – oben steht dann ein Hinweis mit ×.</li>
+          <li><b>Display anlassen</b>: Der Bildschirm geht nicht aus, solange der Song offen ist.</li>
+        </ul>
+      </article>
+      <article class="topic" id="umstellen" data-title="Gitarre ↔ Ukulele">
+        <h3>Gitarre ↔ Ukulele</h3>
+        <p><span class="path"><span>···</span><i>→</i><span>Auf Ukulele umstellen</span></span> (bzw. „Auf Gitarre umstellen“). Drei Möglichkeiten:</p>
+        <ul>
+          <li><b>Nur zum Spielen</b> – der Song bleibt, wie er ist; du siehst ihn mit den Griffen des anderen Instruments. Oben steht „Nur Anzeige: Ukulele“ mit ×.</li>
+          <li><b>Als neue Version</b> – eine dauerhafte Ukulele-Fassung, das Original bleibt.</li>
+          <li><b>Dauerhaft umstellen</b> – nur bei neuen, leeren Songs.</li>
+        </ul>
+        <p>Akkorde behalten ihre Namen und bekommen die passenden Griffe; die Stimmung wird Standard. Tabs bleiben unverändert.</p>
+        <div class="demo uke-demo" id="demoUke">
+          <div class="lbl"><span>Demo · gleiche Akkorde, anderes Instrument</span><span class="seg"><button data-v="g" class="on">Gitarre</button><button data-v="u">Ukulele</button></span></div>
+          <div class="grips" id="ukeGrips"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 6 -->
+    <section class="chapter" id="songtext" data-title="Songtext">
+      <h2><span class="no">06</span>Songtext</h2>
+      <p class="intro">Plekto ist für Akkorde gemacht – den Songtext kannst du aber pro Song dazuschalten.</p>
+      <article class="topic" id="songtext-an" data-title="Songtext anzeigen">
+        <h3>Songtext anzeigen</h3>
+        <p>Ein Schalter pro Song: <span class="path"><span>···</span><i>→</i><span>Songtext einblenden</span></span> oder beim Bearbeiten in den Details „Songtext anzeigen“. Der Text wird über Titel und Künstler live von <b>LRCLIB</b> geladen (kostenlos, ohne Konto) und <b>nicht gespeichert</b> – du brauchst also Internet.</p>
+        <ul>
+          <li>Am Handy hochkant steht er unten im Song.</li>
+          <li>Am PC und im Querformat steht er als eigene Spalte rechts und scrollt für sich. Antippen blättert auch dort weiter, mit „weiter“-Linie.</li>
+          <li>Stimmt Titel oder Künstler nicht genau, findet LRCLIB den Text evtl. nicht.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 7 -->
+    <section class="chapter" id="gross" data-title="Querformat & PC">
+      <h2><span class="no">07</span>Querformat &amp; PC</h2>
+      <p class="intro">Auf breiten Bildschirmen nutzt Plekto den Platz: Die Seite selbst steht fest, scrollen lassen sich nur die Spalten.</p>
+      <article class="topic" id="quer" data-title="Handy quer">
+        <h3>Handy quer</h3>
+        <div class="hs wide" data-hs>
+          <div class="pic"><img src="img/quer-cols.jpg" alt="Querformat mit Spalten" loading="lazy">
+            <button class="m" style="left:76%;top:5.6%">1</button><button class="m" style="left:4.6%;top:40%">2</button>
+            <button class="m" style="left:30%;top:20%">3</button><button class="m" style="left:72%;top:20%">4</button>
+            <button class="m" style="left:50%;top:94%">5</button></div>
+          <div><ol>
+            <li><b>Raster-Knopf</b><span>Blendet die Griff-Spalte aus und ein.</span></li>
+            <li><b>Griff-Spalte</b><span>Alle Griffbilder untereinander, scrollt für sich.</span></li>
+            <li><b>Linke Spalte</b><span>Die ersten Abschnitte. Am Ende steht klein „Weiter rechts mit …“ – antippen bringt dich hin.</span></li>
+            <li><b>Rechte Spalte</b><span>Geht weiter wie in der Zeitung. Jede Spalte scrollt für sich; tippst du am Ende der linken, geht es rechts weiter.</span></li>
+            <li><b>Abschnittsleiste</b><span>Springt in die richtige Spalte.</span></li>
+          </ol></div>
+        </div>
+        <p>Mit Songtext: links die Griffe, in der Mitte die Abschnitte, rechts der Songtext – alle drei gleich hoch.</p>
+      </article>
+      <article class="topic" id="pc" data-title="Am PC">
+        <h3>Am PC</h3>
+        <p>Titel und Griffe bleiben oben stehen, darunter scrollen die Abschnitte (eine oder zwei Spalten) und rechts der Songtext – jeweils für sich. Den Fixieren-Knopf gibt es am PC nicht, weil oben ohnehin nichts wegscrollt.</p>
+        <img class="shot wide" style="margin-top:14px" src="img/pc-lyrics.jpg" alt="PC mit Songtext" loading="lazy">
+      </article>
+      <article class="topic" id="spalten" data-title="Spalten einstellen">
+        <h3>Spalten einstellen</h3>
+        <table class="opts">
+          <tr><td>Für alle Songs</td><td><span class="path"><span>Einstellungen</span><i>→</i><span>Darstellung</span><i>→</i><span>PC und Querformat</span></span> – „Am PC“ und „Handy quer“ getrennt: Nebeneinander oder Untereinander. Quer ist „Nebeneinander“ Standard.</td></tr>
+          <tr><td>Für einen Song</td><td><span class="path"><span>···</span><i>→</i><span>Darstellung &amp; Tonart</span><i>→</i><span>Spalten in diesem Song</span></span>: Automatisch, 1 oder 2. Automatisch heißt: bei langen Tabs eine breite Spalte, sonst zwei.</td></tr>
+          <tr><td>Mit Songtext</td><td>Immer eine Spalte Abschnitte, daneben der Text.</td></tr>
+        </table>
+      </article>
+    </section>
+
+    <!-- 8 -->
+    <section class="chapter" id="bibliothek" data-title="Songliste & Suche">
+      <h2><span class="no">08</span>Songliste &amp; Suche</h2>
+      <p class="intro">Alle Songs, Favoriten, Setlisten und Ordner – mit einer Suche, die Stichwörter versteht.</p>
+      <article class="topic" id="suche" data-title="Suchen mit Stichwörtern">
+        <h3>Suchen mit Stichwörtern</h3>
+        <p>Die Suche findet Titel, Künstler, Notizen, Schlagworte und Ordner. Dazu versteht sie Stichwörter, die du kombinieren kannst, und zeigt sie als Chips zum Antippen:</p>
+        <p><span class="path"><span>gitarre</span><span>ukulele</span><span>capo 2</span><span>ohne capo</span><span>favoriten</span><span>tabs</span><span>songtext</span></span></p>
+        <div class="demo" id="demoSearch">
+          <div class="lbl"><span>Demo · Suche</span><span>tippe oder wähle Stichwörter</span></div>
+          <input class="sim-input" id="simQ" placeholder="z. B. ukulele oder capo 2" autocomplete="off">
+          <div class="kw" id="simKw"></div>
+          <div class="sim-list" id="simList"></div>
+        </div>
+      </article>
+      <article class="topic" id="ordnen" data-title="Ordner, Favoriten, Setlisten, Sortieren">
+        <h3>Ordner, Favoriten, Setlisten, Sortieren</h3>
+        <ul>
+          <li><b>Ordner</b>: oben in den Reitern; ein Song liegt in einem Ordner. Verschieben im ··· des Songs.</li>
+          <li><b>Favoriten</b>: Stern im Song oder in der Liste.</li>
+          <li><b>Setlisten</b>: Songs für Probe oder Auftritt zusammenstellen und der Reihe nach durchspielen.</li>
+          <li><b>··· in der Songliste</b>: Auswählen (mehrere Songs auf einmal), Sortieren, Setlisten, Musiktheorie, unter „Sicherung“ Backup und Zuletzt gelöscht, dazu Einstellungen.</li>
+          <li><b>Song-Menü in der Liste</b>: Duplizieren, Teilen, Sync an ein anderes Gerät, in Ordner verschieben, löschen.</li>
+        </ul>
+      </article>
+      <article class="topic" id="teilen" data-title="Teilen">
+        <h3>Teilen</h3>
+        <p>Im Song unter <span class="path"><span>···</span><i>→</i><span>Teilen</span></span>: als <b>Link</b> (der andere öffnet ihn und kann den Song importieren), als <b>Text</b> oder als Datei. Mehrere Songs gehen über „Auswählen“. Ein <b>Songbook als PDF</b> machst du unter <span class="path"><span>Einstellungen</span><i>→</i><span>Import &amp; Export</span></span>.</p>
+      </article>
+    </section>
+
+    <!-- 9 -->
+    <section class="chapter" id="sync" data-title="Sync">
+      <h2><span class="no">09</span>Sync zwischen Geräten</h2>
+      <p class="intro">Handy und PC auf demselben Stand – ohne Konto. Die Songs gehen verschlüsselt direkt von Gerät zu Gerät.</p>
+      <article class="topic" id="koppeln" data-title="Koppeln per QR-Code">
+        <h3>Koppeln per QR-Code</h3>
+        <div class="hs" data-hs>
+          <div class="pic"><img src="img/phone-sync.jpg" alt="Sync" loading="lazy">
+            <button class="m" style="left:18.5%;top:19.5%">1</button><button class="m" style="left:50%;top:19.5%">2</button>
+            <button class="m" style="left:81.5%;top:19.5%">3</button><button class="m" style="left:20%;top:31.5%">4</button></div>
+          <div><ol>
+            <li><b>Code anzeigen</b><span>Auf Gerät A: zeigt einen QR-Code und einen 6-stelligen Code.</span></li>
+            <li><b>QR scannen</b><span>Auf Gerät B: Die Kamera öffnet sich in Plekto. Code erkannt → Geräte verbinden sich. Auf A bestätigst du noch „Gerät verbinden?“.</span></li>
+            <li><b>Code eingeben</b><span>Ohne Kamera: die 6 Ziffern von Hand.</span></li>
+            <li><b>Optionen</b><span>Fotos &amp; Aufnahmen mitnehmen · Neuere Version automatisch · Nur bestimmte Songs.</span></li>
+          </ol></div>
+        </div>
+        <p>Danach sind die Geräte gekoppelt: Ein Tipp auf das Gerät genügt. Auf dem anderen Gerät muss Plekto dafür auf der Sync-Seite offen sein; am zuverlässigsten im selben WLAN.</p>
+        <div class="where">Wo: <span class="path"><span>Einstellungen</span><i>→</i><span>Sync</span></span> · oder im Song-Menü „An anderes Gerät (Sync)“</div>
+      </article>
+      <article class="topic" id="konflikte" data-title="Wer gewinnt beim Sync?">
+        <h3>Wer gewinnt beim Sync?</h3>
+        <p>Hat nur ein Gerät einen Song geändert, gilt diese Version. Haben beide denselben Teil geändert, gilt die neuere (abschaltbar: dann entscheidest du). Löschungen zeigt Plekto vorher an. Vor jeder Übernahme entsteht eine interne Sicherung, und Gelöschtes bleibt 30 Tage unter „Zuletzt gelöscht“.</p>
+      </article>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="daten" data-title="Backups & Daten">
+      <h2><span class="no">10</span>Backups &amp; Daten</h2>
+      <p class="intro">Deine Songs liegen nur auf deinem Gerät. Sichere sie regelmäßig – ein roter Punkt auf „Backups“ erinnert dich.</p>
+      <article class="topic" id="backups" data-title="Backups">
+        <h3>Backups</h3>
+        <table class="opts">
+          <tr><td>Als Datei</td><td>Speichert alle Songs (auf Wunsch mit Fotos &amp; Aufnahmen) als Backup-Datei.</td></tr>
+          <tr><td>Per Mail</td><td>Schickt dir das Backup an deine hinterlegte Adresse.</td></tr>
+          <tr><td>Importieren</td><td>Backup oder Song-Datei einspielen. <b>Import löscht nichts</b> – er führt zusammen.</td></tr>
+          <tr><td>Notfallpaket</td><td>Lädt die ganze App samt deinen Songs als ZIP – falls die Website einmal nicht erreichbar ist (braucht Internet).</td></tr>
+          <tr><td>Ordner aus Sicherung</td><td>Holt Ordner aus internen Sicherungen zurück.</td></tr>
+        </table>
+        <div class="where">Wo: <span class="path"><span>Einstellungen</span><i>→</i><span>Backups</span></span> · oder ··· in der Songliste → Sicherung</div>
+      </article>
+      <article class="topic" id="importexport" data-title="Import & Export, Zuletzt gelöscht">
+        <h3>Import &amp; Export, Zuletzt gelöscht</h3>
+        <ul>
+          <li><b>Import &amp; Export</b>: Aus Text, alle Songs als JSON, Songbook als PDF.</li>
+          <li><b>Zuletzt gelöscht</b>: gelöschte Songs 30 Tage lang zurückholen oder endgültig löschen.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="theorie" data-title="Musiktheorie">
+      <h2><span class="no">11</span>Musiktheorie</h2>
+      <p class="intro">Verstehen, warum es gut klingt – mit Griffbildern zum Ausprobieren.</p>
+      <article class="topic" id="theorie-teile" data-title="Tonarten, Tonleitern, Box, Akkorde, CAGED">
+        <h3>Tonarten, Tonleitern, Box, Akkorde, CAGED</h3>
+        <img class="shot wide" style="margin-top:6px" src="img/pc-theory.jpg" alt="Musiktheorie" loading="lazy">
+        <ul>
+          <li><b>Tonarten</b>: Quintenzirkel – antippen zeigt, welche Akkorde zusammenpassen, mit Griffbildern und typischen Akkordfolgen.</li>
+          <li><b>Tonleitern</b> und <b>Box</b>: z. B. Pentatonik fürs Solo, auf dem Griffbrett gezeigt.</li>
+          <li><b>Akkorde</b> und <b>CAGED</b>: wie Griffe aufgebaut sind und wo sie auf dem Hals liegen.</li>
+          <li><b>Capo-Rechner</b>: welcher Bund für welche Tonart.</li>
+          <li>Aus einem Song heraus (··· → Musiktheorie) nutzt die Seite Tonart und Stimmung des Songs.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="einstellungen" data-title="Einstellungen">
+      <h2><span class="no">12</span>Alle Einstellungen</h2>
+      <p class="intro">Oben in den Einstellungen findest du ein Suchfeld und am Handy Kacheln für das Wichtigste.</p>
+      <article class="topic" id="set-darstellung" data-title="Darstellung">
+        <h3>Darstellung</h3>
+        <div class="hs" data-hs>
+          <div class="pic"><img src="img/phone-look.jpg" alt="Darstellung" loading="lazy">
+            <button class="m" style="left:50%;top:16%">1</button><button class="m" style="left:50%;top:45%">2</button>
+            <button class="m" style="left:50%;top:58%">3</button><button class="m" style="left:50%;top:65%">4</button></div>
+          <div><ol>
+            <li><b>Vorschau</b><span>Ein Beispiel-Song, der sofort zeigt, was du einstellst.</span></li>
+            <li><b>Erscheinungsbild</b><span>Automatisch, Hell oder Dunkel.</span></li>
+            <li><b>Akkorde</b><span>Nebeneinander oder untereinander.</span></li>
+            <li><b>Griffbilder &amp; Schrift</b><span>Größe in Prozent.</span></li>
+          </ol></div>
+        </div>
+        <table class="opts">
+          <tr><td>Beim Spielen</td><td>Griffe fixieren · Abschnitte unten · Antippen blättert weiter · Fortschrittsbalken</td></tr>
+          <tr><td>PC und Querformat</td><td>Abschnitte am PC und am Handy quer: nebeneinander (Spalten) oder untereinander</td></tr>
+          <tr><td>App</td><td>App-Größe (80–110 %, Standard 90 %) · Vibration beim Tippen</td></tr>
+        </table>
+      </article>
+      <article class="topic" id="set-rest" data-title="Weitere Einstellungen">
+        <h3>Weitere Einstellungen</h3>
+        <table class="opts">
+          <tr><td>Sprache · Language</td><td>Deutsch oder Englisch</td></tr>
+          <tr><td>Instrumente &amp; Akkorde</td><td>Instrument für neue Songs, Stimmgerät, Akkord-Bibliothek mit eigenen Griffen</td></tr>
+          <tr><td>Sync</td><td>Gekoppelte Geräte, neu koppeln, Optionen</td></tr>
+          <tr><td>Backups</td><td>Siehe <a href="#backups">Backups</a>; dazu Mail-Adresse, Backup-Ordner, Fotos im Backup, Speicher</td></tr>
+          <tr><td>Import &amp; Export</td><td>Aus Text, alle Songs als JSON, Songbook als PDF</td></tr>
+          <tr><td>Zuletzt gelöscht</td><td>30 Tage zum Zurückholen</td></tr>
+          <tr><td>KI-Funktionen</td><td>Gemini-Schlüssel, Modell, Verbrauch</td></tr>
+          <tr><td>Einführung</td><td>Die kurze Tour noch einmal</td></tr>
+          <tr><td>Über Plekto</td><td>Neuigkeiten, Handbuch, QR-Code zur App, Website, Version</td></tr>
+        </table>
+      </article>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="faq" data-title="Fragen & Tipps">
+      <h2><span class="no">13</span>Fragen &amp; Tipps</h2>
+      <article class="topic" data-title="Wo sind meine Songs gespeichert?"><h3>Wo sind meine Songs gespeichert?</h3><p>Nur auf deinem Gerät, im Speicher des Browsers bzw. der installierten App. Deshalb: regelmäßig ein Backup machen oder Geräte per Sync abgleichen.</p></article>
+      <article class="topic" data-title="Die App sieht nach einem Update alt aus"><h3>Die App sieht nach einem Update alt aus</h3><p>Erscheint „Neue Version verfügbar“, auf <b>Aktualisieren</b> tippen. Sonst die App einmal ganz schließen und neu öffnen.</p></article>
+      <article class="topic" data-title="Der Songtext wird nicht gefunden"><h3>Der Songtext wird nicht gefunden</h3><p>Titel und Künstler genau wie im Original schreiben und Internet prüfen. Nicht jeder Song ist bei LRCLIB vorhanden.</p></article>
+      <article class="topic" data-title="Ein Griff fehlt"><h3>Ein Griff fehlt</h3><p>Steht „Griff fehlt +“ auf der Karte, antippen und den Griff selbst anlegen. Eigene Griffe gelten für alle Songs des Instruments.</p></article>
+      <article class="topic" data-title="Sync verbindet nicht"><h3>Sync verbindet nicht</h3><p>Beide Geräte brauchen Internet und müssen Plekto geöffnet haben, am besten im selben WLAN. Kommt keine Verbindung zustande, einfach noch einmal versuchen – es geht nichts verloren.</p></article>
+    </section>
+  </main>
+</div>
+<button class="back-top" id="backTop" aria-label="Nach oben">↑</button>
+
+<script src="site.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // ---------- Inhaltsverzeichnis aus den Kapiteln, mit Markierung beim Scrollen ----------
+  const nav = $('#tocNav');
+  const chapters = $$('.chapter');
+  chapters.forEach((c) => {
+    nav.append(Object.assign(document.createElement('a'), { href: '#' + c.id, textContent: c.dataset.title, className: 'ch' }));
+    $$('.topic[id]', c).forEach((t) => nav.append(Object.assign(document.createElement('a'), { href: '#' + t.id, textContent: t.dataset.title, className: 'sub' })));
+  });
+  const links = $$('a', nav);
+  const spy = () => {
+    let cur = chapters[0];
+    for (const c of chapters) if (c.getBoundingClientRect().top < 140) cur = c;
+    links.forEach((a) => a.classList.toggle('on', a.classList.contains('ch') && a.getAttribute('href') === '#' + cur.id));
+    $('#backTop').classList.toggle('show', scrollY > 800);
+  };
+  addEventListener('scroll', spy, { passive: true }); spy();
+  $('#tocToggle').addEventListener('click', () => $('#toc').classList.toggle('open'));
+  nav.addEventListener('click', () => $('#toc').classList.remove('open'));
+  $('#backTop').addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ---------- Suche: blendet Themen aus, markiert Treffer ----------
+  const topics = $$('.topic');
+  topics.forEach((t) => { t.dataset.html = t.innerHTML; });
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const mark = (el, re) => {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach((n) => {
+      if (!re.test(n.nodeValue) || n.parentElement.closest('button, img')) return;
+      re.lastIndex = 0;
+      const span = document.createElement('span');
+      span.innerHTML = n.nodeValue.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(re, '<mark>$&</mark>');
+      n.replaceWith(span);
+    });
+  };
+  let timer = 0;
+  $('#q').addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => search(e.target.value), 120); });
+  function search(q) {
+    q = q.trim();
+    let n = 0;
+    topics.forEach((t) => { t.innerHTML = t.dataset.html; });
+    if (!q) { topics.forEach((t) => t.classList.remove('hide')); chapters.forEach((c) => (c.hidden = false)); $('#hits').textContent = ''; links.forEach((a) => a.classList.remove('dim')); initAll(); return; }
+    const words = q.toLowerCase().split(/\s+/);
+    topics.forEach((t) => { const hit = words.every((w) => t.textContent.toLowerCase().includes(w)); t.classList.toggle('hide', !hit); if (hit) { n++; mark(t, new RegExp(words.map(esc).join('|'), 'gi')); } });
+    chapters.forEach((c) => (c.hidden = !$$('.topic:not(.hide)', c).length));
+    links.forEach((a) => { const el = document.getElementById(a.getAttribute('href').slice(1)); a.classList.toggle('dim', !el || el.hidden || el.classList.contains('hide')); });
+    $('#hits').textContent = n ? `${n} Treffer` : 'Nichts gefunden';
+    initAll();
+  }
+
+  // ---------- Bilder mit Nummern: Nummer oder Listenpunkt antippen markiert beides ----------
+  function initHotspots() {
+    $$('[data-hs]').forEach((box) => {
+      const ms = $$('.m', box), lis = $$('ol > li', box);
+      const set = (i) => { ms.forEach((m, k) => m.classList.toggle('on', k === i)); lis.forEach((l, k) => l.classList.toggle('on', k === i)); };
+      ms.forEach((m, i) => m.onclick = () => { set(i); lis[i]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+      lis.forEach((l, i) => { l.onclick = () => set(i); l.onmouseenter = () => set(i); });
+    });
+  }
+
+  // ---------- Demo: Akkorde nebeneinander / untereinander ----------
+  function initLayout() {
+    const box = $('#demoLayout'); if (!box) return;
+    $$('.seg button', box).forEach((b) => b.onclick = () => {
+      $$('.seg button', box).forEach((x) => x.classList.toggle('on', x === b));
+      const c = $('#demoChords'); c.className = b.dataset.v === 'rows' ? 'rows' : 'inline';
+      c.innerHTML = ['C', 'G', 'D', 'Em'].map((x) => b.dataset.v === 'rows' ? `<div class="c">${x}</div>` : `<span>${x}</span>`).join('');
+    });
+  }
+
+  // ---------- Demo: Antippen blättert weiter ----------
+  function initPager() {
+    const pager = $('#pager'); if (!pager) return;
+    const inner = $('#pagerInner'), markEl = $('#pagerMark');
+    const SECS = [['Intro', '--intro', 'G D Em C'], ['Verse', '--verse', 'G D Em C G D C'], ['Chorus', '--chorus', 'C G D Em'], ['Bridge', '--bridge', 'Em C G D'], ['Outro', '--outro', 'G D C G']];
+    inner.innerHTML = SECS.map(([n, c, ch]) => `<div class="sec" style="--c:var(${c})"><div class="sh"><span class="dot" style="--c:var(${c})"></span>${n.toUpperCase()}</div>${ch.split(' ').map((x) => `<div class="c">${x}</div>`).join('')}</div>`).join('');
+    let y = 0, t = 0;
+    pager.onclick = () => {
+      const H = pager.clientHeight;
+      const secs = $$('.sec', inner);
+      // erste Zeile, die unten abgeschnitten ist
+      const rows = $$('.c, .sh', inner);
+      const cut = rows.find((r) => r.offsetTop - y < H && r.offsetTop + r.offsetHeight - y > H);
+      let to, flash = null;
+      if (cut) to = cut.offsetTop - 34;
+      else { const next = secs.find((s) => s.offsetTop - y >= H); if (!next) { y = 0; inner.style.transform = 'translateY(0)'; return; } to = next.offsetTop; flash = next; }
+      markEl.style.top = Math.max(4, (cut ? cut.offsetTop : to) - y - 4) + 'px';
+      markEl.classList.add('on'); clearTimeout(t); t = setTimeout(() => markEl.classList.remove('on'), 1600);
+      y = Math.min(Math.max(0, to), inner.scrollHeight - H); inner.style.transform = `translateY(${-y}px)`;
+      setTimeout(() => { markEl.style.top = Math.max(4, (cut ? cut.offsetTop : to) - y - 4) + 'px'; if (flash) { flash.classList.remove('flashing'); void flash.offsetWidth; flash.classList.add('flashing'); } }, 10);
+    };
+  }
+
+  // ---------- Demo: Suche mit Stichwörtern ----------
+  function initSearch() {
+    const q = $('#simQ'); if (!q) return;
+    const SONGS = [
+      { t: 'Sommerabend', a: 'Plekto Demo', inst: 'gitarre', capo: 2, fav: true, tabs: false, ly: true, tags: ['lagerfeuer'] },
+      { t: 'Am Meer', a: 'Plekto Demo', inst: 'gitarre', capo: 0, fav: false, tabs: true, ly: false, tags: ['riff'] },
+      { t: 'Ukulele-Walzer', a: 'Plekto Demo', inst: 'ukulele', capo: 0, fav: false, tabs: false, ly: false, tags: [] },
+      { t: 'Blues in E', a: 'Plekto Demo', inst: 'gitarre', capo: 0, fav: true, tabs: false, ly: false, tags: ['blues'] },
+      { t: 'Nachtfahrt', a: 'Plekto Demo', inst: 'gitarre', capo: 3, fav: false, tabs: false, ly: true, tags: [] },
+      { t: 'Strandlied', a: 'Plekto Demo', inst: 'ukulele', capo: 2, fav: false, tabs: true, ly: false, tags: ['lagerfeuer'] },
+    ];
+    const KW = ['gitarre', 'ukulele', 'capo 2', 'ohne capo', 'favoriten', 'tabs', 'songtext'];
+    const kwBox = $('#simKw'), list = $('#simList');
+    kwBox.innerHTML = KW.map((k) => `<button data-k="${k}">${k}</button>`).join('');
+    const draw = () => {
+      let rest = ' ' + q.value.toLowerCase() + ' ';
+      const on = KW.filter((k) => rest.includes(' ' + k + ' ') || rest.includes(' ' + k));
+      on.forEach((k) => { rest = rest.replace(k, ' '); });
+      const capo = (q.value.toLowerCase().match(/capo (\d+)/) || [])[1];
+      const words = rest.trim().split(/\s+/).filter(Boolean).filter((w) => !/^\d+$/.test(w) || !capo);
+      $$('button', kwBox).forEach((b) => b.classList.toggle('on', on.includes(b.dataset.k)));
+      const res = SONGS.filter((s) => (!on.includes('gitarre') || s.inst === 'gitarre') && (!on.includes('ukulele') || s.inst === 'ukulele')
+        && (!capo || s.capo === Number(capo)) && (!on.includes('ohne capo') || !s.capo) && (!on.includes('favoriten') || s.fav)
+        && (!on.includes('tabs') || s.tabs) && (!on.includes('songtext') || s.ly)
+        && words.every((w) => (s.t + ' ' + s.a + ' ' + s.tags.join(' ')).toLowerCase().includes(w)));
+      list.innerHTML = res.length ? res.map((s) => `<div class="s"><span>${s.t}</span><small>${s.inst === 'ukulele' ? 'Ukulele' : 'Gitarre'}${s.capo ? ' · Capo ' + s.capo : ''}${s.tabs ? ' · Tab' : ''}${s.fav ? ' · ★' : ''}</small></div>`).join('') : '<div class="none">Kein Song passt.</div>';
+    };
+    kwBox.onclick = (e) => {
+      const k = e.target.closest('button')?.dataset.k; if (!k) return;
+      const v = ' ' + q.value + ' ';
+      q.value = (v.includes(' ' + k + ' ') ? v.replace(' ' + k + ' ', ' ') : v + k).replace(/\s+/g, ' ').trim();
+      draw();
+    };
+    q.oninput = draw; draw();
+  }
+
+  // ---------- Demo: Gitarre ↔ Ukulele (gleiche Akkorde, andere Griffe) ----------
+  function initUke() {
+    const box = $('#demoUke'); if (!box) return;
+    const G = { C: 'x32010', G: '320003', Am: 'x02210', F: '133211' }, U = { C: '0003', G: '0232', Am: '2000', F: '2010' };
+    const draw = (inst) => {
+      const map = inst === 'u' ? U : G;
+      $('#ukeGrips').innerHTML = Object.entries(map).map(([n, f]) => `<div class="g">${n}${grip(f)}</div>`).join('');
+    };
+    const grip = (f) => {
+      const s = f.length, w = 14, x0 = 8, y0 = 14, frets = 4;
+      let svg = `<svg width="${x0 * 2 + (s - 1) * w}" height="${y0 + frets * 14 + 6}" viewBox="0 0 ${x0 * 2 + (s - 1) * w} ${y0 + frets * 14 + 6}" fill="none" stroke="currentColor">`;
+      svg += `<line x1="${x0}" y1="${y0}" x2="${x0 + (s - 1) * w}" y2="${y0}" stroke-width="3"/>`;
+      for (let i = 0; i < s; i++) svg += `<line x1="${x0 + i * w}" y1="${y0}" x2="${x0 + i * w}" y2="${y0 + frets * 14}" stroke-width="1" opacity=".45"/>`;
+      for (let j = 1; j <= frets; j++) svg += `<line x1="${x0}" y1="${y0 + j * 14}" x2="${x0 + (s - 1) * w}" y2="${y0 + j * 14}" stroke-width="1" opacity=".45"/>`;
+      [...f].forEach((c, i) => {
+        const x = x0 + i * w;
+        if (c === 'x') svg += `<text x="${x}" y="${y0 - 4}" font-size="9" text-anchor="middle" fill="currentColor" stroke="none">×</text>`;
+        else if (c === '0') svg += `<circle cx="${x}" cy="${y0 - 6}" r="3" stroke-width="1.2"/>`;
+        else svg += `<circle cx="${x}" cy="${y0 + (Number(c) - 0.5) * 14}" r="5" fill="currentColor" stroke="none"/>`;
+      });
+      return svg + '</svg>';
+    };
+    $$('.seg button', box).forEach((b) => b.onclick = () => { $$('.seg button', box).forEach((x) => x.classList.toggle('on', x === b)); draw(b.dataset.v); });
+    draw('g');
+  }
+
+  function initAll() { initHotspots(); initLayout(); initPager(); initSearch(); initUke(); }
+  initAll();
+  // Direktlink auf ein Thema (#…) nach dem Aufbau anspringen
+  if (location.hash) setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), 50);
+})();
+</script>
+</body>
+</html>
