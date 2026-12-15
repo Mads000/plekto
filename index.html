@@ -28,8 +28,8 @@
   .hero-shots .wide { width: 720px; min-width: 0; }
   @media (max-width: 900px) { .hero-shots .wide { display: none; } .hero-shots .phone { width: min(300px, 78vw); } }
   .new { margin-top: 64px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-  .new .chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; font-weight: 500; }
-  .new .chip b { font: 700 11px var(--mono); letter-spacing: .08em; background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 2px 7px; }
+  .new .chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: var(--r-chip); background: var(--surface); border: 1px solid var(--line); font-size: 14px; font-weight: 500; }
+  .new .chip b { font: 700 11px var(--mono); letter-spacing: .08em; background: var(--accent); color: var(--on-accent); border-radius: 5px; padding: 2px 7px; }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 40px; }
   @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
@@ -232,7 +232,7 @@
     <a class="brand" href="#top" style="font-size:16px"><img src="img/icon.png" alt="" style="width:24px;height:24px">Plekto</a>
     <a href="https://mads000.github.io/guitar-notebook/" data-en="Open app">App öffnen</a>
     <a href="handbuch.html" data-en="Manual">Handbuch</a>
-    <span style="margin-left:auto" data-en="Lyrics via LRCLIB · Fonts: Inter, JetBrains Mono (SIL OFL)">Songtexte über LRCLIB · Schriften: Inter, JetBrains Mono (SIL OFL)</span>
+    <span style="margin-left:auto" data-en="Lyrics via LRCLIB · Fonts: Bricolage Grotesque, DM Sans, IBM Plex Mono (SIL OFL)">Songtexte über LRCLIB · Schriften: Bricolage Grotesque, DM Sans, IBM Plex Mono (SIL OFL)</span>
   </div>
 </footer>
 

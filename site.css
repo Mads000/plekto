@@ -1,16 +1,25 @@
 /* Plekto – Website & Handbuch. Gleiche Gestaltung wie die App (DESIGN.md): ruhig, schwarz als Akzent,
-   Farbe nur für Abschnitte, Karten mit 8 px Ecken, Hell/Dunkel automatisch. */
+   Farbe nur für Abschnitte, Karten mit 8 px Ecken, Hell/Dunkel automatisch.
+   Schriften wie die App (ab 1.59.46): Bricolage Grotesque (Überschriften), DM Sans (Text), IBM Plex Mono (Akkorde).
+   Knöpfe: Text-Knöpfe 12 px Ecken, schwarz ohne Schatten; Chips 8 px; reine Symbol-Knöpfe rund. */
 :root {
   --bg: #f2f2f6; --surface: #fff; --fill: #ececf1; --line: #e3e3e9; --text: #111113; --muted: #6b6b75; --faint: #9a9aa3;
   --accent: #111113; --on-accent: #fff;
   --verse: #1f7a6d; --chorus: #b5531a; --intro: #3e64a8; --bridge: #6b4fc7; --pre: #a1650f; --outro: #7a4f86; --solo: #c03a3a;
   --r: 8px; --r-l: 14px; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 30px rgba(0,0,0,.06);
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font: 'DM Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; --mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --head: 'Bricolage Grotesque', 'Inter Tight', var(--font); --r-ctl: 12px; --r-chip: 8px;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #0e0e10; --surface: #19191c; --fill: #232327; --line: #2c2c31; --text: #f2f2f4; --muted: #a0a0aa; --faint: #74747d; --accent: #f2f2f4; --on-accent: #111113; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 30px rgba(0,0,0,.35); }
 }
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("fonts/dm-sans.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/plex-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/plex-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/plex-mono-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/plex-mono-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Inter Tight"; src: url("fonts/inter-tight.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
@@ -26,13 +35,14 @@ img { max-width: 100%; display: block; }
 /* Kopfleiste */
 .top { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
 .top .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.03em; font-size: 19px; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-weight: 800; letter-spacing: -0.03em; font-size: 19px; text-decoration: none; }
 .brand img { width: 30px; height: 30px; border-radius: 8px; }
 .nav { display: flex; gap: 4px; margin-left: auto; align-items: center; }
-.nav a { text-decoration: none; padding: 7px 11px; border-radius: 999px; font-size: 14px; color: var(--muted); font-weight: 500; }
+.nav a { text-decoration: none; padding: 7px 11px; border-radius: 10px; font-size: 14px; color: var(--muted); font-weight: 500; }
 .nav a:hover, .nav a.on { color: var(--text); background: var(--fill); }
-.btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: 600 15px var(--font); text-decoration: none; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
-.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: var(--r-ctl); border: 1px solid var(--line); background: var(--surface); color: var(--text); font: 600 15px var(--font); text-decoration: none; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn:not(.primary) { background: var(--fill); border-color: color-mix(in srgb, var(--text) 10%, transparent); }
 .btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .btn.small { min-height: 36px; padding: 0 14px; font-size: 14px; }
 .lang { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 10px; font: 600 12px var(--font); color: var(--muted); cursor: pointer; }
@@ -40,8 +50,8 @@ img { max-width: 100%; display: block; }
 
 /* Abschnitte der Seite */
 .eyebrow { font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-h1, h2, h3 { font-family: 'Inter Tight', var(--font); letter-spacing: -0.035em; line-height: 1.05; margin: 0; }
-h1 { font-size: clamp(42px, 7vw, 84px); font-weight: 800; letter-spacing: -0.05em; }
+h1, h2, h3 { font-family: var(--head); letter-spacing: -0.025em; line-height: 1.05; margin: 0; }
+h1 { font-size: clamp(42px, 7vw, 84px); font-weight: 800; letter-spacing: -0.035em; }
 h2 { font-size: clamp(30px, 4.2vw, 48px); font-weight: 800; }
 h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
 .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 640px; }
