@@ -503,7 +503,23 @@
     <!-- 10 -->
     <section class="chapter" id="daten" data-title="Backups & Daten">
       <h2><span class="no">10</span>Backups &amp; Daten</h2>
-      <p class="intro">Deine Songs liegen nur auf deinem Gerät. Sichere sie regelmäßig – ein roter Punkt auf „Backups“ erinnert dich.</p>
+      <p class="intro">Deine Songs liegen auf deinem Gerät. Am bequemsten sicherst du sie automatisch mit dem <a href="#cloud">Cloud-Backup</a>; zusätzlich gibt es Backup-Dateien – ein roter Punkt auf „Backups“ erinnert dich.</p>
+      <article class="topic" id="cloud" data-title="Cloud-Backup mit Google Drive">
+        <h3>Cloud-Backup mit Google Drive</h3>
+        <p>Sichert deine Songs automatisch in deinem Google Drive und gleicht sie zwischen deinen Geräten ab – ganz ohne Backup-Dateien.</p>
+        <ol class="steps">
+          <li><b>Verbinden</b>: <span class="path"><span>Einstellungen</span><i>→</i><span>Cloud-Backup</span><i>→</i><span>Mit Google Drive verbinden</span></span>, Konto wählen und den Zugriff erlauben.</li>
+          <li><b>Fertig</b>: Jede Änderung wird nach ein paar Sekunden gesichert. Beim Öffnen holt Plekto den neuesten Stand.</li>
+          <li><b>Weitere Geräte</b>: Auf jedem Gerät mit demselben Google-Konto verbinden.</li>
+        </ol>
+        <table class="opts">
+          <tr><td>Zuletzt abgeglichen</td><td>Antippen zeigt, welche Songs hoch- oder heruntergeladen wurden, wie groß die Cloud-Daten sind und welche Cloud-Backups bereitliegen. „Jetzt abgleichen“ startet den Abgleich sofort.</td></tr>
+          <tr><td>Cloud-Backups</td><td>Einmal am Tag entsteht ein Cloud-Backup; die letzten 3 Tage lassen sich wiederherstellen.</td></tr>
+          <tr><td>Passwort</td><td>Optional: Mit Passwort sind die Daten in der Cloud zusätzlich verschlüsselt. Jedes Gerät fragt einmal danach.</td></tr>
+          <tr><td>Trennen</td><td>Beendet den Abgleich. Deine Songs bleiben auf dem Gerät.</td></tr>
+        </table>
+        <div class="tip"><b>Gut zu wissen:</b> Plekto sieht nur einen eigenen, versteckten Ordner, nicht deine anderen Dateien. Wurde derselbe Song auf zwei Geräten geändert, gilt die neuere Fassung, die ältere bleibt als Version. Gelöschte Songs landen auch auf den anderen Geräten zuerst in „Zuletzt gelöscht“. <b>Fotos &amp; Aufnahmen</b> sind nicht in der Cloud – die sicherst du weiter mit einer Backup-Datei. Ab und zu leitet Plekto beim Öffnen kurz zu Google weiter, um die Anmeldung zu erneuern.</div>
+      </article>
       <article class="topic" id="backups" data-title="Backups">
         <h3>Backups</h3>
         <table class="opts">
@@ -571,6 +587,7 @@
           <tr><td>Sprache · Language</td><td>Deutsch oder Englisch</td></tr>
           <tr><td>Instrumente &amp; Akkorde</td><td>Instrument für neue Songs, Stimmgerät, Akkord-Bibliothek mit eigenen Griffen</td></tr>
           <tr><td>Sync</td><td>Gekoppelte Geräte, neu koppeln, Optionen</td></tr>
+          <tr><td>Cloud-Backup</td><td>Siehe <a href="#cloud">Cloud-Backup</a>: Google Drive verbinden, Passwort, Cloud-Backups, Trennen</td></tr>
           <tr><td>Backups</td><td>Siehe <a href="#backups">Backups</a>; dazu Mail-Adresse, Backup-Ordner, Fotos im Backup, Speicher</td></tr>
           <tr><td>Import &amp; Export</td><td>Aus Text, alle Songs als JSON, Songbook als PDF</td></tr>
           <tr><td>Zuletzt gelöscht</td><td>30 Tage zum Zurückholen</td></tr>
